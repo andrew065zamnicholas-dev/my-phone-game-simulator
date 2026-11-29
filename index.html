@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08090d">
+  <title>JARVIS // Second Brain</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menuButton" aria-label="Open navigation">⌘</button>
+      <div class="brand"><span class="brand-mark"></span><div><strong>JARVIS</strong><small>SECOND BRAIN</small></div></div>
+      <div class="top-status"><span class="live-dot"></span> SYSTEM ONLINE</div>
+      <button class="icon-button" id="settingsButton" aria-label="Settings">⚙</button>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="Primary">
+        <button class="nav-item active" data-view="home"><span>◉</span> Central</button>
+        <button class="nav-item" data-view="chat"><span>⌁</span> Conversation</button>
+        <button class="nav-item" data-view="projects"><span>▦</span> Projects</button>
+        <button class="nav-item" data-view="memory"><span>⬡</span> Memory</button>
+        <button class="nav-item" data-view="research"><span>◎</span> Research</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="system-meter"><span>CORE</span><div><i></i></div><strong id="corePercent">93%</strong></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="view active" id="homeView">
+        <div class="hero-grid">
+          <div class="core-panel">
+            <div class="core-orbit orbit-a"></div><div class="core-orbit orbit-b"></div><div class="core-orbit orbit-c"></div>
+            <button class="core" id="voiceButton" aria-label="Activate voice assistant"><span class="core-rings"></span><span class="core-pulse"></span></button>
+            <div class="core-caption"><strong id="coreStatus">STANDBY</strong><span id="coreSubstatus">Tap to speak</span></div>
+          </div>
+
+          <div class="dashboard-stack">
+            <article class="glass-card status-card">
+              <header><span>CORE STABILITY</span><b>99.999%</b></header>
+              <div class="telemetry"><canvas id="telemetryCanvas"></canvas></div>
+              <div class="telemetry-values"><span>CPU <b id="cpuValue">24%</b></span><span>MEM <b id="memValue">62%</b></span><span>SYNC <b>ACTIVE</b></span></div>
+            </article>
+
+            <article class="glass-card tasks-card">
+              <header><span>ACTIVE TASKS</span><b id="taskCount">0</b></header>
+              <div id="taskPreview" class="task-preview"><p>No active objectives</p></div>
+              <button class="text-action" data-view-action="projects">OPEN PROJECT MANAGER →</button>
+            </article>
+          </div>
+        </div>
+
+        <div class="quick-actions" aria-label="Quick actions">
+          <button data-action="chat"><span>⌁</span><strong>CONVERSE</strong><small>Natural dialogue</small></button>
+          <button data-action="research"><span>◎</span><strong>RESEARCH</strong><small>Deep analysis</small></button>
+          <button data-action="project"><span>＋</span><strong>NEW PROJECT</strong><small>Define objective</small></button>
+          <button data-action="memory"><span>⬡</span><strong>MEMORY</strong><small>Second brain</small></button>
+        </div>
+      </section>
+
+      <section class="view" id="chatView">
+        <div class="chat-layout">
+          <header class="view-header"><div><small>JARVIS LINK</small><h1>Conversation</h1></div><button class="micro-button" id="headerVoiceButton">◉ VOICE</button></header>
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <form class="composer" id="chatForm">
+            <textarea id="messageInput" rows="1" placeholder="Ask JARVIS anything…" aria-label="Message"></textarea>
+            <button type="submit" class="send-button" aria-label="Send">➤</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="projectsView">
+        <header class="view-header"><div><small>AUTONOMOUS OPERATIONS</small><h1>Projects</h1></div><button class="micro-button" id="newProjectButton">＋ NEW PROJECT</button></header>
+        <div class="project-grid" id="projectGrid"></div>
+      </section>
+
+      <section class="view" id="memoryView">
+        <header class="view-header"><div><small>PERSISTENT KNOWLEDGE</small><h1>Second Brain</h1></div><button class="micro-button" id="addMemoryButton">＋ ADD MEMORY</button></header>
+        <div class="search-box"><span>⌕</span><input id="memorySearch" placeholder="Search authorized memories"></div>
+        <div class="memory-grid" id="memoryGrid"></div>
+      </section>
+
+      <section class="view" id="researchView">
+        <header class="view-header"><div><small>KNOWLEDGE ACQUISITION</small><h1>Deep Research</h1></div></header>
+        <form class="research-box" id="researchForm"><input id="researchInput" placeholder="Define a research objective"><button>START RESEARCH</button></form>
+        <div class="research-output" id="researchOutput"><div class="empty-research">Ready to analyze sources and build a structured report.</div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="projectDialog">
+    <form method="dialog" id="projectForm">
+      <header><div><small>NEW OBJECTIVE</small><h2>Create Project</h2></div><button value="cancel" class="dialog-close" aria-label="Close">×</button></header>
+      <label>Project name<input id="projectName" required placeholder="Mission name"></label>
+      <label>Objective<textarea id="projectObjective" required rows="4" placeholder="Describe the desired result"></textarea></label>
+      <button value="create" class="primary-button" id="createProjectButton">INITIALIZE PROJECT</button>
+    </form>
+  </dialog>
+
+  <dialog id="memoryDialog">
+    <form method="dialog" id="memoryForm">
+      <header><div><small>AUTHORIZED STORAGE</small><h2>Add Memory</h2></header>
+      <label>Memory<textarea id="memoryText" required rows="5" placeholder="What should JARVIS remember?"></textarea></label>
+      <button value="create" class="primary-button" id="createMemoryButton">STORE MEMORY</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
